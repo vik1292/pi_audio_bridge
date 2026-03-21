@@ -9,15 +9,19 @@ Records both sides of a conversation simultaneously:
 Saves timestamped stereo WAV files to ~/recordings/.
 
 Usage:
-    python recorder.py start          # Start recording
-    python recorder.py stop           # Stop recording (sends signal)
-    python recorder.py status         # Check if recording is active
+    audio-recorder start          # Start recording (after pip install)
+    audio-recorder stop           # Stop recording (sends signal)
+    audio-recorder status         # Check if recording is active
+    audio-recorder devices        # List available audio devices
 
     # With GPIO button (optional hardware trigger):
-    python recorder.py --gpio 17      # Toggle recording on button press
+    audio-recorder --gpio 17      # Toggle recording on button press
+
+    # Or run as module:
+    python -m pi_audio_bridge.recorder start
 
 Requirements:
-    pip install sounddevice numpy scipy
+    pip install pi-audio-bridge
     PipeWire must be running with devices visible to pactl.
 """
 
@@ -174,7 +178,7 @@ class DualChannelRecorder:
         # Write PID file for external stop commands
         PID_FILE.write_text(str(os.getpid()))
 
-        log.info("Recording in progress... Press Ctrl+C or run 'recorder.py stop'")
+        log.info("Recording in progress... Press Ctrl+C or run 'audio-recorder stop'")
 
     def stop_recording(self) -> Path | None:
         """Stop recording and save the WAV file."""
@@ -340,7 +344,7 @@ def main():
 
     # ── Start recording ──
     if not recorder.find_devices():
-        log.error("Device discovery failed. Run 'recorder.py devices' to debug.")
+        log.error("Device discovery failed. Run 'audio-recorder devices' to debug.")
         sys.exit(1)
 
     # Allow manual overrides

@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "pi-audio-bridge"
+version = "0.1.0"
+description = "Raspberry Pi 5 audio bridge, dual-channel meeting recorder, and AI transcription pipeline"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+keywords = ["raspberry-pi", "audio", "bluetooth", "pipewire", "transcription", "whisper", "claude"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Sound/Audio",
+]
+
+dependencies = [
+    "sounddevice>=0.4.6",
+    "numpy>=1.26",
+    "scipy>=1.12",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+whisper = [
+    "openai-whisper>=20231117",
+]
+gpio = [
+    "gpiod>=2.0",
+]
+dev = [
+    "ruff>=0.4",
+    "pytest>=8.0",
+]
+
+[project.scripts]
+audio-bridge    = "pi_audio_bridge.bridge:main"
+audio-recorder  = "pi_audio_bridge.recorder:main"
+audio-transcribe = "pi_audio_bridge.transcribe:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]  # line too long — handled by formatter

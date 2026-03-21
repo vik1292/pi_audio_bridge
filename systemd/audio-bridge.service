@@ -1,0 +1,30 @@
+# systemd user service for the Pi Audio Bridge
+#
+# Install:
+#   mkdir -p ~/.config/systemd/user/
+#   cp audio-bridge.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now audio-bridge
+#
+# Logs:
+#   journalctl --user -u audio-bridge -f
+
+[Unit]
+Description=Pi Audio Bridge — USB/Bluetooth audio router
+Documentation=https://github.com/scottshotgg/pi_audio_bridge
+After=pipewire.service wireplumber.service bluetooth.target
+Wants=pipewire.service wireplumber.service
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/audio-bridge
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+# Give PipeWire and Bluetooth time to settle after login
+ExecStartPre=/bin/sleep 5
+
+[Install]
+WantedBy=default.target

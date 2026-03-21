@@ -1,0 +1,32 @@
+# systemd user service for the Pi Audio Recorder
+# Starts recording automatically when the bridge is active.
+#
+# Install:
+#   mkdir -p ~/.config/systemd/user/
+#   cp audio-recorder.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload
+#   systemctl --user enable audio-recorder   # enable but don't auto-start
+#
+# Usage (manual trigger):
+#   systemctl --user start audio-recorder    # begin recording
+#   systemctl --user stop  audio-recorder    # stop and save WAV
+#
+# Logs:
+#   journalctl --user -u audio-recorder -f
+
+[Unit]
+Description=Pi Audio Recorder — Dual-channel meeting recorder
+Documentation=https://github.com/scottshotgg/pi_audio_bridge
+After=audio-bridge.service
+BindsTo=audio-bridge.service
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/audio-recorder start
+ExecStop=%h/.local/bin/audio-recorder stop
+Restart=no
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

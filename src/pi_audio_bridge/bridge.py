@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """
-audio_bridge.py — Core Audio Router for Raspberry Pi 5
-======================================================
+bridge.py — Core Audio Router for Raspberry Pi 5
+=================================================
 Discovers USB audio adapter and Bluetooth earphones, creates PipeWire
 loopbacks for bidirectional audio passthrough, and monitors connections.
 
 Usage:
-    python audio_bridge.py              # Run interactively
-    python audio_bridge.py --daemon     # Run as background daemon
+    audio-bridge                  # Run interactively (after pip install)
+    python -m pi_audio_bridge.bridge
+    python -m pi_audio_bridge.bridge --daemon
 
 Requirements:
     - PipeWire + WirePlumber installed and running

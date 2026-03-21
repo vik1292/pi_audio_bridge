@@ -6,18 +6,22 @@ Processes recorded WAV files through Whisper for transcription,
 then sends the transcript to Claude or GPT for summarization.
 
 Usage:
-    python transcribe.py                           # Process latest recording
-    python transcribe.py ~/recordings/meeting_*.wav  # Process specific file
-    python transcribe.py --all                     # Process all unprocessed recordings
-    python transcribe.py --engine cloud            # Force cloud transcription
-    python transcribe.py --summary-template action_items  # Use specific template
+    audio-transcribe                           # Process latest recording
+    audio-transcribe ~/recordings/meeting.wav  # Process specific file
+    audio-transcribe --all                     # Process all unprocessed recordings
+    audio-transcribe --engine cloud            # Force cloud transcription
+    audio-transcribe --summary-template action_items
+
+    # Or run as module:
+    python -m pi_audio_bridge.transcribe
 
 Requirements:
-    pip install openai-whisper requests numpy scipy
+    pip install pi-audio-bridge
+    pip install openai-whisper  # for local transcription
 
 API Keys (set as environment variables):
     ANTHROPIC_API_KEY   — for Claude summarization
-    OPENAI_API_KEY      — for OpenAI Whisper API / GPT summarization (alternative)
+    OPENAI_API_KEY      — for OpenAI Whisper API / GPT summarization
 """
 
 import subprocess

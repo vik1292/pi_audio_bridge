@@ -1,0 +1,13 @@
+# Core runtime dependencies
+sounddevice>=0.4.6
+numpy>=1.26
+scipy>=1.12
+requests>=2.31
+
+# Optional: local Whisper transcription (heavy — ~1 GB for 'base' model)
+# Uncomment to enable:
+# openai-whisper>=20231117
+
+# Optional: GPIO button support (Raspberry Pi only)
+# Uncomment to enable:
+# gpiod>=2.0

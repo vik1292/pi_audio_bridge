@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.venv/
+venv/
+env/
+
+# Environment — never commit secrets
+.env
+
+# Logs
+*.log
+~/audio-bridge/
+
+# Recordings and transcripts — large binary/generated files
+recordings/
+transcripts/
+*.wav
+*.mp3
+*.flac
+
+# Whisper model cache
+~/.cache/whisper/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
