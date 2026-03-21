@@ -16,7 +16,7 @@
 
 [Unit]
 Description=Pi Audio Recorder — Dual-channel meeting recorder
-Documentation=https://github.com/scottshotgg/pi_audio_bridge
+Documentation=https://github.com/vik1292/pi_audio_bridge
 After=audio-bridge.service
 BindsTo=audio-bridge.service
 

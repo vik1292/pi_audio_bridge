@@ -11,7 +11,7 @@
 
 [Unit]
 Description=Pi Audio Bridge — USB/Bluetooth audio router
-Documentation=https://github.com/scottshotgg/pi_audio_bridge
+Documentation=https://github.com/vik1292/pi_audio_bridge
 After=pipewire.service wireplumber.service bluetooth.target
 Wants=pipewire.service wireplumber.service
 
